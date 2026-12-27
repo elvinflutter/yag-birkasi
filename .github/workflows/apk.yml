@@ -1,5 +1,7 @@
 name: APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -48,3 +50,9 @@ jobs:
         with:
           name: yag-birkasi-apk
           path: app/build/app/outputs/flutter-apk/app-release.apk
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/app/outputs/flutter-apk/app-release.apk yag-birkasi.apk
+          gh release create "v${{ github.run_number }}" yag-birkasi.apk --title "Yag birkasi v${{ github.run_number }}" --notes "Android APK"
