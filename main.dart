@@ -23,7 +23,7 @@ Future<void> main() async {
 
 DateTime day(String s) => DateTime.parse(s);
 String iso(DateTime d) => d.toIso8601String().substring(0, 10);
-String fmt(String s) => s.split('-').reverse().join('.');
+String fmt(String s) => s.split('-').reversed.join('.');
 DateTime addMonths(DateTime d, int m) {
   final last = DateTime(d.year, d.month + m + 1, 0).day;
   return DateTime(d.year, d.month + m, d.day > last ? last : d.day);
